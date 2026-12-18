@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STAR BURNER // 宇宙軌道射擊</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- HUD Overlay -->
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="hud-panel">
+            <div class="hud-label">SHIELD</div>
+            <div class="bar-bg"><div id="shield-bar" class="bar-fill shield"></div></div>
+            <div id="shield-text" class="hud-value">100%</div>
+          </div>
+          <div class="hud-center-top">
+            <div class="stage-title">STAGE 01 // ASTEROID BELT</div>
+            <div class="progress-wrap">
+              <div id="stage-progress-bar" class="progress-fill"></div>
+            </div>
+            <div id="stage-time" class="hud-sub">00:00 / 01:45</div>
+          </div>
+          <div class="hud-panel right">
+            <div class="hud-label">SCORE</div>
+            <div id="score-value" class="score-num">000000</div>
+            <div id="speed-label" class="hud-sub">THRUST 100%</div>
+          </div>
+        </div>
+
+        <div id="crosshair" class="crosshair">
+          <div class="ring"></div>
+          <div class="dot"></div>
+        </div>
+
+        <div id="warning-banner" class="warning-banner hidden">WARNING // ASTEROID COLLISION FATAL</div>
+
+        <div class="hud-bottom">
+          <div class="roll-indicator">
+            <span>BARREL ROLL [SHIFT / R-CLICK]</span>
+            <div class="bar-bg small"><div id="roll-bar" class="bar-fill roll"></div></div>
+          </div>
+          <div class="controls-hint">
+            WASD / ARROWS: 閃避 &nbsp;|&nbsp; SPACE / L-CLICK: 機砲 &nbsp;|&nbsp; Q / E: 減速 / 加速 &nbsp;|&nbsp; H: Hitbox
+          </div>
+        </div>
+      </div>
+
+      <!-- Title Screen -->
+      <div id="overlay-title" class="overlay">
+        <div class="card">
+          <div class="badge">STAGE 01 // AFTER BURNER PROTOCOL</div>
+          <h1>STAR BURNER</h1>
+          <p class="desc">
+            駕駛星際戰機高速突破小行星帶前哨。使用雙聯裝機砲擊破攔截球、重裝蓄力球與隕石，
+            並閃避致命光束與<strong>撞擊即死的隕石群</strong>。
+          </p>
+          <div class="rules-grid">
+            <div><strong>移動</strong><span>WASD / 方向鍵</span></div>
+            <div><strong>機砲連發</strong><span>Space / 滑鼠左鍵</span></div>
+            <div><strong>桶滾閃避</strong><span>Shift / 滑鼠右鍵</span></div>
+            <div><strong>推進加減速</strong><span>Q / E</span></div>
+          </div>
+          <p id="loading-status" class="loading-status">載入 3D 模型資產中...</p>
+          <button id="btn-start" class="btn-primary" disabled>LAUNCH MISSION</button>
+        </div>
+      </div>
+
+      <!-- Game Over / Stage Clear Screen -->
+      <div id="overlay-end" class="overlay hidden">
+        <div class="card">
+          <div id="end-badge" class="badge danger">MISSION FAILED</div>
+          <h1 id="end-title">FIGHTER DESTROYED</h1>
+          <p id="end-reason" class="desc">撞擊隕石，機體完全毀滅。</p>
+          <div class="final-score">FINAL SCORE: <span id="final-score-value">0</span></div>
+          <button id="btn-restart" class="btn-primary">RETRY STAGE 01</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
