@@ -1,6 +1,24 @@
 export class AudioSystem {
   private ctx: AudioContext | null = null;
   private muted = false;
+  private readonly music = new Audio('./assets/audio/music/AfterBurner.m4a');
+
+  constructor() {
+    this.music.loop = true;
+    this.music.volume = 0.35;
+  }
+
+  public startMusic(): void {
+    if (this.muted) return;
+    void this.music.play().catch((error) => {
+      if (error.name !== 'AbortError') console.warn('背景音樂播放失敗', error);
+    });
+  }
+
+  public stopMusic(): void {
+    this.music.pause();
+    this.music.currentTime = 0;
+  }
 
   private ensureContext(): AudioContext | null {
     if (this.muted) return null;

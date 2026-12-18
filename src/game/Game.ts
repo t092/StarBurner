@@ -121,6 +121,7 @@ export class Game {
 
   public startMission(): void {
     this.audio.unlock();
+    this.audio.startMusic();
     this.score = 0;
     this.stageTime = 0;
     this.thrustMultiplier = 1.0;
@@ -144,6 +145,7 @@ export class Game {
   }
 
   private endMission(cleared: boolean, reason: string): void {
+    this.audio.stopMusic();
     this.state = cleared ? 'clear' : 'gameover';
     this.hudEl.classList.add('hidden');
     this.overlayEndEl.classList.remove('hidden');
